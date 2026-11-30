@@ -7,7 +7,7 @@ with open("README.rst", encoding="UTF-8") as readme_file:
 with open("CHANGELOG.rst", encoding="UTF-8") as changelog_file:
     history = changelog_file.read()
 
-requirements = ["attrs>=18.1.0", "numpy>=1.11.0", "oop-ext>=1.1", "typing_extensions"]
+requirements = ["attrs>=18.1.0", "numpy>=1.11.0", "oop-ext>=2.4.1"]
 extras_require = {
     "testing": [
         "codecov",
@@ -28,11 +28,11 @@ setup(
         "Development Status :: 5 - Production/Stable",
         "Intended Audience :: Developers",
         "License :: OSI Approved :: MIT License",
-        "Programming Language :: Python :: 3.9",
-        "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
     ],
     description="Python package to manage units for physical quantities",
     extras_require=extras_require,
@@ -41,7 +41,7 @@ setup(
     long_description=readme + "\n\n" + history,
     long_description_content_type="text/x-rst",
     include_package_data=True,
-    python_requires=">=3.9",
+    python_requires=">=3.11",
     keywords="barril",
     name="barril",
     packages=find_packages(where="src"),
