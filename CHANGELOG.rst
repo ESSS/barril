@@ -1,3 +1,11 @@
+UNRELEASED
+----------
+
+* Added support for Python 3.14 and 3.15.
+* Dropped support for Python 3.9 and 3.10.
+* Now requires ``oop-ext>=2.4.1``.
+* Dropped the ``typing_extensions`` dependency.
+
 2.2.1
 -------------------
 

@@ -6,7 +6,7 @@ dependencies:
   - data-science-types
   - mypy
   - numpy>=1.11.0
-  - oop-ext>=1.1
+  - oop-ext>=2.4.1
   - pre-commit>=1.11.0
   - pre_commit
   - pytest

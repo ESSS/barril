@@ -51,7 +51,6 @@ B{Design decisions}:
 @see: L{definitions} for the basic interfaces defined.
 """
 
-from typing import TYPE_CHECKING
 from typing import Any
 from typing import Optional
 from typing import Tuple
@@ -85,12 +84,7 @@ from .unit_database import UnitDatabase
 from .unit_database import UnitInfo
 from .unit_database import UnitsError
 
-# Needed for Python<3.9: WeakValueDictionary doesn't support
-# the subscription operator.
-if TYPE_CHECKING:
-    QuantityWeakDictionary = WeakValueDictionary[str, Quantity]
-else:
-    QuantityWeakDictionary = WeakValueDictionary
+QuantityWeakDictionary = WeakValueDictionary[str, Quantity]
 
 __all__ = [
     "AbstractValueWithQuantityObject",

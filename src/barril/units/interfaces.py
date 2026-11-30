@@ -23,6 +23,7 @@ from typing import Dict
 from typing import Generic
 from typing import List
 from typing import Optional
+from typing import Protocol
 from typing import Tuple
 from typing import TypeVar
 from typing import Union
@@ -31,7 +32,6 @@ from typing import overload
 from collections.abc import Iterator
 from oop_ext.interface import Interface
 from oop_ext.interface import TypeCheckingSupport
-from typing_extensions import Protocol
 
 if TYPE_CHECKING:
     from barril.units import UnitDatabase
