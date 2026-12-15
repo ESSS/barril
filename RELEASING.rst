@@ -58,3 +58,16 @@ Steps
 
    If only the final merge step failed (e.g. the PR was not approved), the release itself is
    already published: just merge the PR by hand.
+
+Updating conda-forge sooner
+---------------------------
+
+Optionally, to get the conda-forge update sooner, open an issue on the
+`feedstock <https://github.com/conda-forge/barril-feedstock/issues/new>`__ with this title:
+
+.. code-block:: text
+
+    @conda-forge-admin, please update version
+
+The bot then opens the update PR. In either case, check whether the recipe's requirements
+(minimum Python and dependencies) need updating to match ``setup.py`` before merging it.
