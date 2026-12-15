@@ -233,7 +233,7 @@ class AbstractValueWithQuantityObject:
         value: Any = None,
         unit: Optional[str] = None,
         category: Optional[str] = None,
-        **kwargs: object
+        **kwargs: object,
     ) -> T:
         try:
             if value is None:

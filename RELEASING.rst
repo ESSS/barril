@@ -70,4 +70,4 @@ Optionally, to get the conda-forge update sooner, open an issue on the
     @conda-forge-admin, please update version
 
 The bot then opens the update PR. In either case, check whether the recipe's requirements
-(minimum Python and dependencies) need updating to match ``setup.py`` before merging it.
+(minimum Python and dependencies) need updating to match ``pyproject.toml`` before merging it.

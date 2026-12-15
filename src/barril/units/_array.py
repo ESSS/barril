@@ -118,7 +118,7 @@ class Array(AbstractValueWithQuantityObject, Generic[ValuesType]):
         values: Optional[ValuesType] = None,
         unit: Optional[str] = None,
         category: Optional[str] = None,
-        **kwargs: object
+        **kwargs: object,
     ) -> SelfT:
         return AbstractValueWithQuantityObject.CreateCopy(
             self, value=values, unit=unit, category=category, **kwargs
@@ -249,7 +249,7 @@ class Array(AbstractValueWithQuantityObject, Generic[ValuesType]):
         scalars: Iterable[Scalar],
         *,
         unit: Optional[str] = None,
-        category: Optional[str] = None
+        category: Optional[str] = None,
     ) -> "Array":
         """
         Create an Array from a sequence of Scalars.
