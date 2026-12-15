@@ -93,7 +93,7 @@ def testComparison() -> None:
 
 def testFractionScalarConversion() -> None:
     db = units.UnitDatabase()
-    db.AddUnit("length", "milimeters", "mm", "%f * 1000.0", "%f / 1000.0")
+    db.AddUnit("length", "millimeters", "mm", "%f * 1000.0", "%f / 1000.0")
     db.AddUnitBase("length", "meters", "m")
 
     f = units.FractionScalar("length", value=FractionValue(3, (1, 2)), unit="m")

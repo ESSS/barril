@@ -232,7 +232,7 @@ class Scalar(AbstractValueWithQuantityObject):
         self, unit: Optional[str] = None, value_format: Optional[str] = None
     ) -> str:
         """
-        Returns the scalar value formated using the given format or the default format.
+        Returns the scalar value formatted using the given format or the default format.
 
         The default format can be modified globally (for all Scalars) using the class method
         SetFormattedFormat.

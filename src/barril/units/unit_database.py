@@ -140,7 +140,7 @@ class UnitInfo:
     ):
         """
         :param name:
-            Name of the unit (e.g.: meter, millimiter).
+            Name of the unit (e.g.: meter, millimeter).
 
         :param unit:
             String that represents the unit (symbol - e.g.: m, mm).
@@ -370,7 +370,7 @@ class UnitDatabase(Singleton):
     @classmethod
     def FillSimple(cls, unit_database: "UnitDatabase") -> None:
         unit_database.AddUnitBase("length", "meters", "m")
-        unit_database.AddUnit("length", "milimeters", "mm", "%f * 1000.0", "%f / 1000.0")
+        unit_database.AddUnit("length", "millimeters", "mm", "%f * 1000.0", "%f / 1000.0")
         unit_database.AddUnit("length", "centimeters", "cm", "%f * 100.0", "%f / 100.0")
         unit_database.AddUnit("length", "kilometers", "km", "%f / 1000.0", "%f * 1000.0")
 
@@ -1133,7 +1133,7 @@ class UnitDatabase(Singleton):
         else:
             assert (
                 cls._additional_conversions[class_] == func
-            ), "The class %s already has a convertion function registered" % (str(class_))
+            ), "The class %s already has a conversion function registered" % (str(class_))
 
     def Convert(
         self,

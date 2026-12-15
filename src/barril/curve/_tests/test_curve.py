@@ -9,7 +9,7 @@ from barril.units import UnitDatabase
 @pytest.fixture
 def unit_database():
     unit_database = UnitDatabase()
-    unit_database.AddUnit("length", "milimeters", "mm", "%f * 1000.0", "%f / 1000.0")
+    unit_database.AddUnit("length", "millimeters", "mm", "%f * 1000.0", "%f / 1000.0")
     unit_database.AddUnitBase("length", "meters", "m")
     unit_database.AddUnit("length", "centimeters", "cm", "%f * 100.0", "%f / 100.0")
     unit_database.AddUnit("length", "kilometers", "km", "%f / 1000.0", "%f * 1000.0")
