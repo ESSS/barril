@@ -1,11 +1,97 @@
 [build-system]
-requires = [
-  "setuptools",
-  "setuptools-scm[toml]",
-]
+requires = ["setuptools>=77", "setuptools-scm[toml]>=8"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "barril"
+dynamic = ["version", "readme"]
+description = "Python package to manage units for physical quantities"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ESSS", email = "foss@esss.co" }]
+keywords = ["barril"]
+requires-python = ">=3.11"
+dependencies = [
+    "attrs>=18.1.0",
+    "numpy>=1.11.0",
+    "oop-ext>=2.4.1",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+
+[project.optional-dependencies]
+docs = [
+    "sphinx",
+    "sphinx-rtd-theme",
+]
+testing = [
+    "codecov",
+    "data-science-types",
+    "mypy",
+    "pre-commit",
+    "pytest",
+    "pytest-cov",
+    "pytest-mock",
+    "tox",
+]
+
+[project.urls]
+Homepage = "https://github.com/ESSS/barril"
+
+[tool.setuptools.dynamic]
+readme = { file = ["README.rst", "CHANGELOG.rst"], content-type = "text/x-rst" }
+
+[tool.setuptools.package-data]
+barril = ["py.typed"]
 
 [tool.setuptools_scm]
 
 [tool.black]
 line-length = 100
+
+[tool.mypy]
+files = ["src"]
+ignore_missing_imports = true
+no_implicit_optional = true
+show_error_codes = true
+strict_equality = true
+local_partial_types = true
+warn_redundant_casts = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["barril.*._tests.*", "barril.conftest"]
+allow_untyped_defs = true
+check_untyped_defs = true
+
+[tool.tox]
+requires = ["tox>=4.21"]
+env_list = ["py311", "py312", "py313", "py314", "py315", "docs"]
+
+[tool.tox.env_run_base]
+extras = ["testing"]
+commands = [
+    [
+        "pytest",
+        "--cov={env_site_packages_dir}/barril",
+        "--cov-report=xml",
+        "--pyargs",
+        "barril",
+        { replace = "posargs", extend = true },
+        "--doctest-modules",
+    ],
+]
+
+[tool.tox.env.docs]
+use_develop = true
+change_dir = "docs"
+extras = ["docs"]
+commands = [["sphinx-build", "-W", "-b", "html", ".", "_build"]]

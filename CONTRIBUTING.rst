@@ -68,7 +68,7 @@ Ready to contribute? Here's how to set up `barril` for local development.
 
     $ mkvirtualenv barril
     $ cd barril/
-    $ python setup.py develop
+    $ python -m pip install -e .[testing]
 
 4. Create a branch for local development::
 
@@ -79,7 +79,7 @@ Ready to contribute? Here's how to set up `barril` for local development.
 5. When you're done making changes, check that your changes pass in the
    tests, including testing other Python versions with tox::
 
-    $ python setup.py test or py.test
+    $ pytest
     $ tox
 
    To get flake8 and tox, just pip install them into your virtualenv.
