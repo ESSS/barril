@@ -28,12 +28,12 @@ def FormatFloat(pattern: str, value: float, grouping: bool = False, use_locale: 
         The pattern used to format the value.
 
     :param value:
-        The value to be formated.
+        The value to be formatted.
 
     :param grouping:
         True if the thousands separator must be used on formating the number. The locale settings
         must be explicitly set in order to make sure the thousands separator will be applied. The
-        default value for thousands separator is "", so that the value formated won't have thousands
+        default value for thousands separator is "", so that the value formatted won't have thousands
         separator.
 
     :param use_locale:

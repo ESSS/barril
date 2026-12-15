@@ -120,7 +120,7 @@ def testValidUnits(unit_database_empty) -> None:
 
     unit_database.AddUnitBase("length", "meters", "m")
     unit_database.AddUnit("length", "centimeters", "cm", "%f * 100.0", "%f / 100.0")
-    unit_database.AddUnit("length", "milimeters", "mm", "%f * 1000.0", "%f / 1000.0")
+    unit_database.AddUnit("length", "millimeters", "mm", "%f * 1000.0", "%f / 1000.0")
     unit_database.AddUnit("length", "kilometers", "km", "%f / 1000.0", "%f * 1000.0")
     unit_database.AddUnit("length", "miles", "mi", "%f / 1609.347", "%f * 1609.347")
     unit_database.AddUnit("length", "inches", "in", "%f / 0.0254", "%f * 0.0254")
@@ -148,7 +148,7 @@ def testScalarCopyAndRepresentation(unit_database_empty) -> None:
     unit_database = unit_database_empty
 
     unit_database.AddUnitBase("length", "meters", "m")
-    unit_database.AddUnit("length", "milimeters", "mm", "x * 1000.0", "x / 1000.0")
+    unit_database.AddUnit("length", "millimeters", "mm", "x * 1000.0", "x / 1000.0")
     unit_database.AddUnit("length", "centimeters", "cm", "x * 100.0", "x / 100.0")
     unit_database.AddCategory("well-diameter", "length")
     s = Scalar("well-diameter", 10, "m")
@@ -233,7 +233,7 @@ def testInvalidUnit(unit_database_empty) -> None:
     unit_database = unit_database_empty
 
     unit_database.AddUnitBase("length", "meters", "m")
-    unit_database.AddUnit("length", "milimeters", "mm", "x * 1000.0", "x / 1000.0")
+    unit_database.AddUnit("length", "millimeters", "mm", "x * 1000.0", "x / 1000.0")
     unit_database.AddUnit("length", "centimeters", "cm", "x * 100.0", "x / 100.0")
     unit_database.AddCategory("well-diameter", "length")
     with pytest.raises(InvalidUnitError):
@@ -244,7 +244,7 @@ def testDerivedUnits(unit_database_empty) -> None:
     unit_database = unit_database_empty
 
     unit_database.AddUnitBase("length", "meters", "m")
-    unit_database.AddUnit("length", "milimeters", "mm", "x * 1000.0", "x / 1000.0")
+    unit_database.AddUnit("length", "millimeters", "mm", "x * 1000.0", "x / 1000.0")
     unit_database.AddUnit("length", "centimeters", "cm", "x * 100.0", "x / 100.0")
     unit_database.AddCategory("well-diameter", "length")
     unit_database.AddUnitBase("time", "seconds", "s")
@@ -544,7 +544,7 @@ def testScalarInvalidValue(unit_database_len_time) -> None:
 
 def testScalarValidUnits(unit_database_empty) -> None:
     db = unit_database_empty
-    db.AddUnit("length", "milimeters", "mm", "%f * 1000.0", "%f / 1000.0")
+    db.AddUnit("length", "millimeters", "mm", "%f * 1000.0", "%f / 1000.0")
     db.AddUnitBase("length", "meters", "m")
     db.AddUnit("length", "centimeters", "cm", "%f * 100.0", "%f / 100.0")
     db.AddUnit("length", "kilometers", "km", "%f / 1000.0", "%f * 1000.0")

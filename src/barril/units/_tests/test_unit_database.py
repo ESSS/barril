@@ -31,7 +31,7 @@ def testConv(unit_database_empty) -> None:
     unit_database = unit_database_empty
 
     # add some units for testing
-    unit_database.AddUnitBase("temperature", "Celcius", "ºC")
+    unit_database.AddUnitBase("temperature", "Celsius", "ºC")
     unit_database.AddUnit("temperature", "Fahrenheit", "F", "%f * 1.8 + 32.0", " (%f - 32.0) / 1.8")
     unit_database.AddUnit("temperature", "Kelvin", "K", "%f + 273.15", "%f - 273.15")
     unit_database.AddUnit(
@@ -130,7 +130,7 @@ def testBaseUnit(unit_database_custom_conversion) -> None:
 
 def testUnitNames(unit_database_custom_conversion) -> None:
     unit_database = unit_database_custom_conversion
-    names = {"meters", "milimeters", "centimeters", "kilometers", "miles", "inches", "micrometers"}
+    names = {"meters", "millimeters", "centimeters", "kilometers", "miles", "inches", "micrometers"}
     onames = set(unit_database.GetUnitNames("length"))
     assert names == onames
 
@@ -197,10 +197,10 @@ def testCategory(unit_database_custom_conversion) -> None:
 
 
 def testUniqueness(unit_database_custom_conversion) -> None:
-    # trying to re-register milimeters (mm)
+    # trying to re-register millimeters (mm)
     unit_database = unit_database_custom_conversion
     with pytest.raises(RuntimeError):
-        unit_database.AddUnit("length", "milimeters", "mm", "%f * 1000.0", "%f / 1000.0")
+        unit_database.AddUnit("length", "millimeters", "mm", "%f * 1000.0", "%f / 1000.0")
 
 
 def testDefaultUnitWhenNoneIsPassed(unit_database_custom_conversion) -> None:

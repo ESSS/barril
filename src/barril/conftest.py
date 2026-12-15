@@ -11,7 +11,7 @@ def CreateUnitDatabaseLenTime() -> units.UnitDatabase:
         Returns a unit database with length and time quantity types
     """
     unit_database = units.UnitDatabase()
-    unit_database.AddUnit("length", "milimeters", "mm", "%f * 1000.0", "%f / 1000.0")
+    unit_database.AddUnit("length", "millimeters", "mm", "%f * 1000.0", "%f / 1000.0")
     unit_database.AddUnit("length", "centimeters", "cm", "%f * 100.0", "%f / 100.0")
     unit_database.AddUnitBase("length", "meters", "m")
     unit_database.AddUnit("length", "kilometers", "km", "%f / 1000.0", "%f * 1000.0")
@@ -53,7 +53,7 @@ def CreateUnitDatabaseWellLength() -> units.UnitDatabase:
     """
     unit_database = units.UnitDatabase()
 
-    unit_database.AddUnit("length", "milimeters", "mm", "%f * 1000.0", "%f / 1000.0")
+    unit_database.AddUnit("length", "millimeters", "mm", "%f * 1000.0", "%f / 1000.0")
     unit_database.AddUnitBase("length", "meters", "m")
     unit_database.AddUnit("length", "centimeters", "cm", "%f * 100.0", "%f / 100.0")
     unit_database.AddUnit("length", "kilometers", "km", "%f / 1000.0", "%f * 1000.0")
@@ -111,14 +111,14 @@ def CreateUnitDatabaseCustomConversion() -> units.UnitDatabase:
     unit_database = units.UnitDatabase()
     # add some units for testing
     unit_database.AddUnit(UNKNOWN_QUANTITY_TYPE, UNKNOWN_UNIT, UNKNOWN_UNIT, "%f", "%f")
-    unit_database.AddUnit("length", "milimeters", "mm", "%f * 1000.0", "%f / 1000.0")
+    unit_database.AddUnit("length", "millimeters", "mm", "%f * 1000.0", "%f / 1000.0")
     unit_database.AddUnitBase("length", "meters", "m")
     unit_database.AddUnit("length", "centimeters", "cm", "%f * 100.0", "%f / 100.0")
     unit_database.AddUnit("length", "kilometers", "km", "%f / 1000.0", "%f * 1000.0")
     unit_database.AddUnit("length", "miles", "mi", "%f / 1609.347", "%f * 1609.347")
     unit_database.AddUnit("length", "inches", "in", "%f / 0.0254", "%f * 0.0254")
     unit_database.AddUnit("length", "micrometers", "µm", "%f * 1000000.0", "%f / 1000000.0")
-    unit_database.AddUnitBase("temperature", "Celcius", "ºC")
+    unit_database.AddUnitBase("temperature", "Celsius", "ºC")
     unit_database.AddCategory("length", "length", valid_units=["m", "mm", "cm", "km"])
 
     def C_to_F(x):
