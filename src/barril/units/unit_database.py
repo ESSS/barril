@@ -230,7 +230,7 @@ T = TypeVar("T")
 ConversionFunc = Callable[["UnitDatabase", str, str, str, T], T]
 
 
-class UnitDatabase(Singleton):
+class UnitDatabase(Singleton["UnitDatabase"]):
     """
     Registry with all the available quantity types and units that represent the physical units.
 
@@ -1048,7 +1048,7 @@ class UnitDatabase(Singleton):
 
     def _ConvertWithExp(
         self,
-        quantity_type: str,
+        category_or_quantity_type: str | tuple[str, ...],
         from_unit_exps: Sequence[UnitExponentTuple],
         to_unit_exps: Sequence[UnitExponentTuple],
         value: float,
@@ -1057,8 +1057,9 @@ class UnitDatabase(Singleton):
         Converts a value from one unit to another unit considering that the units from and
         to have exponents.
 
-        :param quantity_type:
-            The quantity type that has the from and to units.
+        :param category_or_quantity_type:
+            The category or quantity type (or the composing categories) that has the from and to
+            units.
 
         :param from_unit_exps:
             The unit and exponent of the "from" unit.
@@ -1066,10 +1067,9 @@ class UnitDatabase(Singleton):
         :param to_unit_exps:
             The unit and exponent of the "to" unit.
 
-        :param float value:
+        :param value:
             The value to be converted.
 
-        :rtype: float
         :returns:
             Returns the converted value.
         """
@@ -1100,7 +1100,7 @@ class UnitDatabase(Singleton):
 
         if from_exp == to_exp == 1:
             # Special case handling
-            return self.Convert(quantity_type, from_unit, to_unit, value)
+            return self.Convert(category_or_quantity_type, from_unit, to_unit, value)
 
         negative = False
         if value < 0.0:
@@ -1108,7 +1108,7 @@ class UnitDatabase(Singleton):
             value = abs(value)
 
         value = math.pow(value, 1.0 / from_exp)  # Convert from the exponent
-        value = self.Convert(quantity_type, from_unit, to_unit, value)
+        value = self.Convert(category_or_quantity_type, from_unit, to_unit, value)
         ret = math.pow(value, to_exp)
         if negative:
             return -ret
@@ -1137,7 +1137,7 @@ class UnitDatabase(Singleton):
 
     def Convert(
         self,
-        category_or_quantity_type: str,
+        category_or_quantity_type: str | tuple[str, ...],
         from_unit: Union[str, Sequence[UnitExponentTuple]],
         to_unit: Union[str, Sequence[UnitExponentTuple]],
         value: Any,
@@ -1149,7 +1149,8 @@ class UnitDatabase(Singleton):
 
         :param category_or_quantity_type:
             The category or quantity type for doing the conversion (if it's a category it's
-            converted into the quantity type inside this method).
+            converted into the quantity type inside this method), or the composing categories
+            when the units are given as exponent lists.
 
         :param from_unit:
             A string determining the unit from the value we want to convert or a list of exponents.
@@ -1187,8 +1188,7 @@ class UnitDatabase(Singleton):
                 return value
 
             if (
-                category_or_quantity_type.__class__
-                in (list, tuple)  # type: ignore[comparison-overlap]
+                isinstance(category_or_quantity_type, (list, tuple))
                 and len(category_or_quantity_type) == 1
             ):
                 category_or_quantity_type = category_or_quantity_type[0]
@@ -1202,6 +1202,10 @@ class UnitDatabase(Singleton):
         # same unit: no conversion needed
         if from_unit == to_unit:
             return value
+
+        # Composing categories only come with units given as exponent lists, handled above.
+        if not isinstance(category_or_quantity_type, str):
+            raise InvalidQuantityTypeError(str(category_or_quantity_type))
 
         # simple operations (same exponent)
         try:

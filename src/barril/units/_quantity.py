@@ -20,6 +20,7 @@ from oop_ext.interface import ImplementsInterface
 from barril.units.exceptions import QuantityValidationError
 from barril.units.unit_database import CategoryInfo
 from barril.units.unit_database import FixUnitIfIsLegacy
+from barril.units.unit_database import InvalidQuantityTypeError
 from barril.units.unit_database import InvalidUnitError
 from barril.units.unit_database import UnitDatabase
 from barril.units.unit_database import UnitsError
@@ -63,19 +64,17 @@ def ObtainQuantity(
     unknown_unit_caption: Optional[str] = None,
 ) -> "Quantity":
     """
-    :type unit: str or OrderedDict(str -> list(str, int))
     :param unit:
-        Either the string representing the unit or an ordered dict with the composing unit
-        information (if composing all the info, including the category will be received in this
-        parameter).
+        Either the string representing the unit, a list of (unit, exponent) tuples, or an ordered
+        dict with the composing unit information (if composing all the info, including the
+        category will be received in this parameter).
 
-    :param str category:
-        The category for the quantity. If not given it's gotten based on the unit passed.
+    :param category:
+        The category for the quantity, or one category per item when `unit` is a list. If not
+        given it's gotten based on the unit passed.
 
-    :param str unknown_unit_caption:
+    :param unknown_unit_caption:
         The caption for the unit (used if unknown).
-
-    :rtype Quantity:
     """
     unit_database = UnitDatabase.GetSingleton()
     quantities_cache = unit_database.quantities_cache
@@ -99,18 +98,20 @@ def ObtainQuantity(
             # Although passed as composing, it's a simple case
             category, (unit, _exp) = next(iter(unit.items()))  # type: ignore[assignment]
         else:
-            key: list[Any] = [
+            derived_key: list[Any] = [
                 (category, tuple(unit_and_exp)) for (category, unit_and_exp) in unit.items()
             ]
             if unknown_unit_caption:
-                key.append(unknown_unit_caption)
+                derived_key.append(unknown_unit_caption)
             try:
-                return quantities_cache[tuple(key)]
+                return quantities_cache[tuple(derived_key)]
             except KeyError:
-                quantity = quantities_cache[tuple(key)] = Quantity(unit, None, unknown_unit_caption)
+                quantity = quantities_cache[tuple(derived_key)] = Quantity(
+                    unit, None, unknown_unit_caption
+                )
                 return quantity
 
-    key = (category, unit, unknown_unit_caption)  # type: ignore[assignment]
+    key = (category, unit, unknown_unit_caption)
     try:
         return quantities_cache[key]
     except KeyError:
@@ -120,6 +121,9 @@ def ObtainQuantity(
         if category is None:
             raise AssertionError("Currently only supporting unit as a string.")
         else:
+            # Composing categories only come with a composed unit, handled above.
+            if not isinstance(category, str):
+                raise InvalidQuantityTypeError(str(category))
             # Unit is given by the category
             unit = unit_database.GetDefaultUnit(category)
         quantity = quantities_cache[key] = Quantity(category, unit, unknown_unit_caption)
@@ -581,7 +585,6 @@ class Quantity:
 
     def GetUnitName(self) -> str:
         """
-        :rtype: str
         :returns:
             A description of the unit showing all the containing parts in the category,
             units and the exponent for each. This differs from the default unit because the
@@ -595,6 +598,8 @@ class Quantity:
 
         for category, (unit, exp) in self._category_to_unit_and_exps.items():
             quantity_type = unit_database.GetCategoryQuantityType(category)
+            # The [unit, exponent] pairs are typed loosely as `Sequence[str | int]`.
+            assert isinstance(unit, str)
             unit_name = unit_database.GetUnitName(quantity_type, unit)
             existing = repr_and_exp.get(unit_name, 0)
             repr_and_exp[unit_name] = existing + exp
@@ -624,7 +629,7 @@ class Quantity:
         """
         return self._category_info
 
-    def ConvertScalarValue(self, value: T, to_unit: str) -> T:
+    def ConvertScalarValue(self, value: float, to_unit: str) -> float:
         """
         Convert a value to another unit.
 

@@ -1,4 +1,5 @@
 from typing import Dict
+from typing import assert_type
 
 import pytest
 import weakref
@@ -46,6 +47,14 @@ def units_mapping_3():
 def CreateUnitSystemTemplate(manager):
     units_mapping_template = {"length": "m"}
     manager.SetTemplateUnitSystemByUnitsMapping(units_mapping_template)
+
+
+def testGetSingletonType(unit_manager: UnitSystemManager) -> None:
+    """
+    Regression test for #223: mypy fails here if `GetSingleton()` is typed as `Any` instead of
+    `UnitSystemManager`.
+    """
+    assert assert_type(UnitSystemManager.GetSingleton(), UnitSystemManager) is unit_manager
 
 
 def testUnitSystemManager(unit_manager, units_mapping_1, units_mapping_2, units_mapping_3) -> None:

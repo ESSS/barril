@@ -256,9 +256,9 @@ class Array(AbstractValueWithQuantityObject, Generic[ValuesType]):
 
         When not defined, the unit and category assumed will be from the first Scalar on the sequence.
 
-        :param values:
-            A sequence of Scalars. When the values parameter is an empty sequence and
-            the unit is not provided an Array with an empty quantity will be returned.
+        :param scalars:
+            A sequence of Scalars. When it is empty and neither unit nor category is provided,
+            an Array with an empty quantity is returned.
 
         :param unit:
             A string representing the unit, if not defined
@@ -272,9 +272,9 @@ class Array(AbstractValueWithQuantityObject, Generic[ValuesType]):
         try:
             first_scalar = next(scalars)
         except StopIteration:
-            if unit is None and category is None:
-                return cls.CreateEmptyArray()
-            elif category is None:
+            if category is None:
+                if unit is None:
+                    return cls.CreateEmptyArray()
                 category = UnitDatabase.GetSingleton().GetDefaultCategory(unit)
                 return cls(values=[], unit=unit, category=category)  # type: ignore[arg-type]
             else:
