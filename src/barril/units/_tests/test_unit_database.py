@@ -1,3 +1,5 @@
+from typing import assert_type
+
 import pytest
 from pytest import approx
 
@@ -15,6 +17,14 @@ from barril.units import Quantity
 from barril.units import UnitsError
 from barril.units.exceptions import QuantityValidationError
 from barril.units.unit_database import UnitDatabase
+
+
+def testGetSingletonType(unit_database: UnitDatabase) -> None:
+    """
+    Regression test for #223: mypy fails here if `GetSingleton()` is typed as `Any` instead of
+    `UnitDatabase`.
+    """
+    assert assert_type(UnitDatabase.GetSingleton(), UnitDatabase) is unit_database
 
 
 def testNotDefaultUnitDatabase() -> None:
@@ -227,6 +237,9 @@ def testConvertionWithExponent(unit_database_custom_conversion) -> None:
     unit_database = unit_database_custom_conversion
     assert approx(abs(100 - unit_database.Convert("length", [("m", 1)], [("cm", 1)], 1)), 5) == 0
     assert approx(abs(10000 - unit_database.Convert("length", [("m", 2)], [("cm", 2)], 1)), 5) == 0
+    # A single composing category, as derived quantities pass it.
+    assert unit_database.Convert(("length",), [("m", 2)], [("cm", 2)], 1) == approx(10000)
+    assert unit_database.Convert(["length"], [("m", 2)], [("cm", 2)], 1) == approx(10000)
 
     # Doesn't make sense changing the exponent in the from and to
     with pytest.raises(ValueError):
@@ -272,6 +285,8 @@ def testConvertQuantityTypeCheck(unit_database_custom_conversion) -> None:
     unit_database = unit_database_custom_conversion
     with pytest.raises(InvalidQuantityTypeError):
         unit_database.Convert("XXX", "m", "mm", 100)
+    with pytest.raises(InvalidQuantityTypeError):
+        unit_database.Convert(("length",), "m", "mm", 100)
     with pytest.raises(InvalidUnitError):
         unit_database.Convert("length", "XXX", "m", 100)
     with pytest.raises(InvalidUnitError):
