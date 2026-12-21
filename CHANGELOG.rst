@@ -1,5 +1,7 @@
-UNRELEASED
-----------
+2.3.0
+-----
+
+*2026-12-21*
 
 * Added support for Python 3.14 and 3.15.
 * Dropped support for Python 3.9 and 3.10.
