@@ -5,6 +5,9 @@ UNRELEASED
 * Dropped support for Python 3.9 and 3.10.
 * Now requires ``oop-ext>=2.4.1``.
 * Dropped the ``typing_extensions`` dependency.
+* ``UnitDatabase.GetSingleton()`` and ``UnitSystemManager.GetSingleton()`` are now typed as their own class instead of ``Any`` (#223).
+  Code using them is now type-checked, so ``mypy`` may report new errors in it.
+* ``Quantity.ConvertScalarValue`` is now annotated as taking and returning ``float``.
 
 2.2.1
 -------------------

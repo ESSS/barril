@@ -78,7 +78,7 @@ class UnitSystemIDError(KeyError):
         KeyError.__init__(self, msg)
 
 
-class UnitSystemManager(Singleton):
+class UnitSystemManager(Singleton["UnitSystemManager"]):
     """
     A service that manages the unit systems. It handles the unit system objects creation and
     selection.
