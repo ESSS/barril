@@ -97,7 +97,7 @@ def ObtainQuantity(
         if len(unit) == 1 and next(iter(unit.values()))[1] == 1:  # type: ignore[comparison-overlap]
             # Although passed as composing, it's a simple case
             category, (unit, _exp) = next(iter(unit.items()))  # type: ignore[assignment]
-            assert isinstance(unit, str)
+            assert isinstance(unit, str), f"Expected a unit name, got: {unit!r}"
         else:
             derived_key: list[Any] = [
                 (category, tuple(unit_and_exp)) for (category, unit_and_exp) in unit.items()
