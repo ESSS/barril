@@ -1,3 +1,9 @@
+UNRELEASED
+----------
+
+* Fixed operations between empty arrays which returned the wrong unit, for example ``2 / Array([], "s")`` had unit ``s`` instead of ``1/s`` (#55).
+  As with non-empty arrays, adding or subtracting empty arrays with incompatible units now raises ``InvalidOperationError``.
+
 2.3.0
 -----
 
