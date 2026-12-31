@@ -4,6 +4,7 @@ from pytest import approx
 
 from barril import units
 from barril.units import Array
+from barril.units import InvalidOperationError
 from barril.units import InvalidUnitError
 from barril.units import ObtainQuantity
 from barril.units import Quantity
@@ -26,6 +27,31 @@ def testEmptyArray() -> None:
     assert array.GetValues() == []
     assert array.category == "length"
     assert array.unit == "m"
+
+
+@pytest.mark.parametrize("values", [[], ()])
+def testEmptyArrayOperationsQuantity(values) -> None:
+    """The quantity of an operation can't depend on whether there are values."""
+    length = Array(values, "m")
+    length_cm = Array(values, "cm")
+    time = Array(values, "s")
+
+    def Check(array: Array, unit: str) -> None:
+        assert array.GetValues() == values
+        assert array.unit == unit
+
+    Check(time / 2, "s")
+    Check(2 / time, "1/s")
+    Check(length / time, "m/s")
+    Check(length // time, "m/s")
+    Check(length * time, "m.s")
+    Check(length * length, "m2")
+    Check(length / length_cm, "")
+    Check(length + length_cm, "m")
+    Check(length - length_cm, "m")
+
+    with pytest.raises(InvalidOperationError):
+        length + time
 
 
 def testValues() -> None:
