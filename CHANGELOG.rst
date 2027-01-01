@@ -1,3 +1,9 @@
+UNRELEASED
+----------
+
+* ``FractionValue.CreateFromString`` now applies the sign of the whole number to the fraction: ``"-5 3/4"`` is ``-5.75``, it was ``-4.25``.
+* ``FractionValue.CreateFromFloat`` now handles values that Python writes with an exponent, such as ``1.5e-05``.
+
 2.3.0
 -----
 

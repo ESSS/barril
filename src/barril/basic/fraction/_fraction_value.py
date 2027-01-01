@@ -7,6 +7,7 @@ from typing import Union
 import locale
 import math
 import re
+from decimal import Decimal
 
 from barril._util.types_ import CheckType
 from barril.basic.format_float import FloatFromString
@@ -336,6 +337,14 @@ class FractionValue:
 
         if m.group("numerator") is not None and m.group("denominator") is not None:
             numerator = string_to_float_callable(m.group("numerator"))
+            # The sign of the whole number is for the fraction too: "-5 3/4" is -5.75. A fraction
+            # with its own sign ("-5 -3/4", as str() writes -5.75) is kept as it is.
+            if (
+                number_match is not None
+                and number_match.startswith("-")
+                and m.group("numerator")[0] not in "+-"
+            ):
+                numerator = -numerator
             denominator = locale.atoi(m.group("denominator"))
             fraction = Fraction(numerator, denominator)
         else:
@@ -428,7 +437,8 @@ class FractionValue:
             return infinity / infinity
 
         def GetFractionalPart(value: float) -> float:
-            str_value = str(value)
+            # Without exponent: str(1.5e-05) is "1.5e-05".
+            str_value = format(Decimal(str(value)), "f")
             pos = str_value.find(".")
             return float("0." + str_value[pos + 1 :])
 
