@@ -126,9 +126,25 @@ def testCreateFromString() -> None:
     AssertCreateFromString("3 36/4", 3, (36, 4))
 
 
+def testCreateFromStringNegative() -> None:
+    assert float(FractionValue.CreateFromString("-5 3/4")) == -5.75
+    assert float(FractionValue.CreateFromString("-0 3/4")) == -0.75
+    assert float(FractionValue.CreateFromString("-3/4")) == -0.75
+
+    # A fraction with its own sign, as written by str().
+    text = str(FractionValue.CreateFromFloat(-5.75))
+    assert text == "-5 -3/4"
+    assert float(FractionValue.CreateFromString(text)) == -5.75
+
+
 def testCreateFromFloat() -> None:
     """
     Allow the user enter only the fraction value
     """
     assert FractionValue.CreateFromFloat(1.375) == FractionValue(1, (3, 8))
     assert FractionValue.CreateFromFloat(2.5) == FractionValue(2, (1, 2))
+
+
+def testCreateFromFloatWithExponent() -> None:
+    for value in (1.5e-05, -1.5e-05, 1e-05, 2.5e-07):
+        assert float(FractionValue.CreateFromFloat(value)) == pytest.approx(value, rel=1e-9)
